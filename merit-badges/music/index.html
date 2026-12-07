@@ -45,7 +45,7 @@ window.SETTINGS = {
     { name: "Earl Scruggs", born: 1924, years: "1924 to 2012", place: "North Carolina", roles: ["innovator", "performer"],
       blurb: "Three-finger banjo picking was already being played in western North Carolina when he was a boy. Scruggs made it smooth, fast and famous. It turned the banjo into a lead instrument and gave bluegrass its sound.",
       listenFor: "",
-      video: "https://youtu.be/af9wHDrkjfk?t=127", videoTitle: "Foggy Mountain Breakdown", example: "", extra: "banjo" }
+      video: "https://www.youtube.com/watch?v=z_Y3mnj-8lA", videoTitle: "Foggy Mountain Breakdown", example: "", extra: "banjo" }
   ]
 };
 /* ===================== END SETTINGS ===================== */
@@ -236,9 +236,10 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 .person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:opacity .2s}
 .person.dim{opacity:.28}
 .player{display:flex;flex-direction:column;gap:6px} .player .play{width:100%}
-.track{display:flex;align-items:center;gap:10px}
+.track{display:flex;align-items:center;gap:10px;height:1.4em}
+#lesStatus,#ragStatus{display:block;min-height:1.5em;white-space:nowrap}
 .prog{flex:1;height:6px;border-radius:5px;background:var(--line);overflow:hidden} .prog i{display:block;height:100%;width:0;background:var(--signal)}
-.time{font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums;min-width:5.6em;text-align:right}
+.time{font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums;width:6.2em;flex:none;white-space:nowrap;line-height:1.4;text-align:right}
 .play.on::before{border:0;width:.75em;height:.75em;background:var(--signal-ink)}
 .person .yrs{color:var(--muted);font-variant-numeric:tabular-nums}
 .person .roles{display:flex;flex-wrap:wrap;gap:6px}
@@ -733,7 +734,7 @@ var EXAMPLES={
   joplin:{label:'The Entertainer, opening',note:'His 1902 piano piece, played by this page.'},
   armstrong:{label:'St. Louis Blues, opening',note:'W. C. Handy\'s 1914 blues, which Armstrong recorded many times. Synthesized trumpet, not his playing.'},
   paul:{label:'Layered guitar, one track at a time',note:'His idea, shown with a made-up tune: record one part, then add more on top. <b id="lesStatus" aria-live="polite"></b>'},
-  franklin:{label:'Amazing Grace, gospel style',note:'The hymn that names her 1972 gospel album, as a slow gospel swing: a lead that slides into its notes, a choir that answers, piano in triplets. This is the church sound she carried into pop. All synthesized, so nothing like her real voice.'}
+  franklin:{label:'Amazing Grace, gospel style',note:'Gospel tends to feature a lead singer who slides into the notes, a choir that answers, and piano in rolling triplets. Here is that sound on Amazing Grace, the hymn that names her 1972 gospel album. It is the church sound she carried into pop. All synthesized, so nothing like her real voice.'}
 };
 var ROLE={composer:'Composer',performer:'Performer',innovator:'Innovator'};
 function ytEmbed(url){
