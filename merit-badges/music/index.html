@@ -16,37 +16,36 @@ window.SETTINGS = {
     title: "Tom the Toad",
     about: "Tom the Toad is sung to the tune of O Christmas Tree, a German folk melody first published as O Tannenbaum in 1824.",
     performance: "play it on homemade kazoos and sing it with the whole troop",   /* finishes the sentence "On <meeting 2> we ..." */
-    tip: "On the kazoo: hum the tune into it. Blowing makes no sound. If you can sing the melody, you can play it, so use the play button above to get it in your ear."
   },
-
-  instrument: "Ours is a homemade kazoo.",          /* shown next to requirement 4c; "" to hide */
 
   /* The five people for requirement 3d.
      roles:   any of "composer", "performer", "innovator". "Born 100+ years ago" is worked out from "born".
      video:   a YouTube link. It plays inside the card.
+     videoTitle: optional. The name of the piece in the video, shown on its button and link.
      example: a built-in synthesized example: "joplin", "armstrong", "paul", "franklin", or "" for none.
-     extra:   a built-in extra panel: "banjo" (clawhammer vs three-finger, plus the ragtime link), or "" for none. */
+     extra:   a built-in extra panel: "banjo" (clawhammer vs three-finger, plus the ragtime link), or "" for none. A card with a panel takes a full row.
+     fullRow: true gives the card a row to itself. Leave it out otherwise. */
   people: [
     { name: "Scott Joplin", born: 1868, years: "about 1868 to 1917", place: "Texas", roles: ["composer"],
-      blurb: "The King of Ragtime. He wrote piano music with a bouncing, off-beat rhythm and insisted it be treated as serious music. That rhythm fed straight into jazz and everything after it.",
-      listenFor: "Maple Leaf Rag, The Entertainer",
-      video: "https://www.youtube.com/watch?v=g8syRhvSZdk", example: "joplin", extra: "" },
+      blurb: "The King of Ragtime. He wrote piano music with a bouncing, off-beat rhythm. Many people at the time dismissed ragtime as saloon music because of where it came from and who made it. Joplin insisted it be treated as serious music and wrote every note down to prove it. That rhythm fed straight into jazz and everything after it.",
+      listenFor: "",
+      video: "https://www.youtube.com/watch?v=g8syRhvSZdk", videoTitle: "a rendition of The Entertainer", example: "joplin", extra: "" },
     { name: "Louis Armstrong", born: 1901, years: "1901 to 1971", place: "New Orleans", roles: ["performer"],
-      blurb: "Trumpet player and singer who made the improvised solo the heart of jazz. Nearly every soloist since, in any style, is following his lead when they step forward and make something up.",
-      listenFor: "West End Blues, What a Wonderful World",
-      video: "https://www.youtube.com/watch?v=4WPCBieSESI", example: "armstrong", extra: "" },
+      blurb: "Trumpet player and singer. Musicians had always improvised, but early jazz bands did it all together. Armstrong made the solo the main event: one player stepping forward to invent a new melody on the spot. Nearly every soloist since, in any style, is following his lead.",
+      listenFor: "",
+      video: "https://www.youtube.com/watch?v=4WPCBieSESI", videoTitle: "West End Blues", example: "armstrong", extra: "" },
     { name: "Les Paul", born: 1915, years: "1915 to 2009", place: "Wisconsin", roles: ["innovator"],
-      blurb: "Built one of the first solid-body electric guitars and pioneered multitrack recording, where parts are recorded separately and layered. Almost every recording you hear today is made that way.",
-      listenFor: "How High the Moon, with Mary Ford",
-      video: "https://www.youtube.com/watch?v=NkGf1GHAxhE", example: "paul", extra: "" },
+      blurb: "Built one of the first solid-body electric guitars. A solid body does not howl with feedback the way a hollow one does, so guitars could finally be played loud. He also pioneered multitrack recording, where parts are recorded separately and layered. Almost every recording you hear today is made that way.",
+      listenFor: "",
+      video: "https://www.youtube.com/watch?v=NkGf1GHAxhE", videoTitle: "How High the Moon, with Mary Ford", example: "paul", extra: "" },
+    { name: "Aretha Franklin", born: 1942, years: "1942 to 2018", place: "Memphis and Detroit", roles: ["performer"],
+      blurb: "The Queen of Soul. She grew up singing gospel in her father's church in Detroit and carried that sound into popular music: the power, the call and response, the long run of notes on a single word. Her 1967 recording of Respect became an anthem for civil rights and for women, and she was the first woman inducted into the Rock and Roll Hall of Fame. Her influence is easy to hear today. When a pop or R&B singer bends a note, or stretches one word across a dozen notes, that is her style. Singers such as Whitney Houston, Beyoncé and Adele have pointed to her as an influence, and she still tops lists of the greatest singers of all time.",
+      listenFor: "",
+      video: "https://www.youtube.com/watch?v=cYbs_O_iMfU", videoTitle: "Respect", example: "franklin", extra: "", fullRow: true },
     { name: "Earl Scruggs", born: 1924, years: "1924 to 2012", place: "North Carolina", roles: ["innovator", "performer"],
       blurb: "Three-finger banjo picking was already being played in western North Carolina when he was a boy. Scruggs made it smooth, fast and famous. It turned the banjo into a lead instrument and gave bluegrass its sound.",
-      listenFor: "Foggy Mountain Breakdown",
-      video: "https://youtu.be/af9wHDrkjfk?t=127", example: "", extra: "banjo" },
-    { name: "Aretha Franklin", born: 1942, years: "1942 to 2018", place: "Memphis and Detroit", roles: ["performer"],
-      blurb: "The Queen of Soul. She carried gospel singing into popular music and was the first woman inducted into the Rock and Roll Hall of Fame. Singers today are still measured against her.",
-      listenFor: "Respect, Think",
-      video: "https://www.youtube.com/watch?v=cYbs_O_iMfU", example: "franklin", extra: "" }
+      listenFor: "",
+      video: "https://youtu.be/af9wHDrkjfk?t=127", videoTitle: "Foggy Mountain Breakdown", example: "", extra: "banjo" }
   ]
 };
 /* ===================== END SETTINGS ===================== */
@@ -93,7 +92,8 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
     <li><a href="#sound">Sound</a></li>
     <li><a href="#ip">Who owns a song</a></li>
     <li><a href="#song" data-s="song.title">Tom the Toad</a></li>
-    <li><a href="#wrap">Sign-off</a></li>
+    <li><a href="#wrap">Wrap-up</a></li>
+    <li class="pre"><a href="#meeting2">Meeting 2</a></li>
   </ol>
 </nav>
 
@@ -101,58 +101,59 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 #poll{border-top:0}
 .gist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:1.25em;max-width:46em}
 .gist li{border-left:6px solid var(--accent);padding:2px 0 2px 16px}
-.rq{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
-.rq>div{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rq{--pillcol:7em;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.rq>div{display:grid;grid-template-columns:2.2em minmax(0,1fr) var(--pillcol);gap:6px 14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
 .rq .num{font-family:var(--display);font-weight:700;font-size:1.4em;line-height:1.1;color:var(--accent)}
 .rq ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rq li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:10px;align-items:start}
+.rq li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:10px 14px;align-items:start} .rq li.p{grid-template-columns:1.6em minmax(0,1fr) var(--pillcol)}
 .rq li>b{font-family:var(--display)}
-.tag.two{border-color:var(--ink);color:var(--ink)} .tag.own{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+.rq .tags{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.rq>div.full>div{grid-column:2/-1} .rq .tag{justify-self:end}
+.tag.two{background:var(--head);border-color:var(--head);color:#fff} .tag.own{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.9em;color:var(--muted)}
 .tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .tally{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.tally.main{border-top:6px solid var(--accent)}
 .tally output{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,8vw,6rem);line-height:1;font-variant-numeric:tabular-nums}
 .tally .pm{display:flex;gap:10px} .tally .pm button{flex:1;font-size:1.5em;line-height:1;padding:.35em 0}
 .own3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
-.own3 article{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--signal);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.own3 article{background:var(--card);border:2px solid var(--signal);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .own3 .bring{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:.9em;color:var(--muted)}
 </style>
 <section id="poll">
   <div class="wrap">
     <p class="stop">The week before · Interest poll</p>
-    <h2>Who wants to earn the Music merit badge?</h2>
+    <h2>Music merit badge</h2>
     <ul class="gist">
-      <li data-meet="1"><b>Monday, December 14 at 6:00 pm</b>, before the regular troop meeting.</li>
-      <li data-meet="2"><b>Monday, December 21</b>, during the regular board games meeting.</li>
-      <li>We cover everything together except <b>two requirements you do on your own</b>. You have likely already done one of them if you've played in a school band or other group.</li>
+      <li data-meet="1"><b>Session 1: December 14 at 6:00 pm</b>, before the regular troop meeting.</li>
+      <li data-meet="2"><b>Session 2: December 21</b>, during the regular board games meeting.</li>
+      <li>We cover everything together except <b>two requirements you do on your own</b>. You have likely already done one of them if you've played in a school band or other organized ensemble.</li>
       <li><b>Be at both meetings</b>, or work with me to cover the pieces you miss.</li>
     </ul>
 
     <h3>Ask for a show of hands</h3>
     <h3>What the badge asks for</h3>
-    <div class="key"><span><span class="tag now" data-s="m1.short">Dec 14</span> together at meeting 1</span><span><span class="tag two" data-s="m2.short">Dec 21</span> together at meeting 2</span><span><span class="tag own">On your own</span> before sign-off</span></div>
+    <div class="key"><span><span class="tag now" data-s="m1.short">Dec 14</span></span><span><span class="tag two" data-s="m2.short">Dec 21</span></span><span><span class="tag own">On your own</span></span></div>
     <div class="rq">
-      <div><span class="num">1</span><div>Sing or play a simple song the counselor picks, with good technique, phrasing, tone, rhythm and dynamics. Read all the signs and terms in the score. We learn to read the score on <span data-s="m1.mid">December 14</span>. On <span data-s="m2.mid">December 21</span> we <span data-s="song.performance">play it on homemade kazoos and sing it with the whole troop</span>.</div><span><span class="tag now" data-s="m1.short">Dec 14</span> <span class="tag two" data-s="m2.short">Dec 21</span></span></div>
+      <div><span class="num">1</span><div>Sing or play a simple song the counselor picks, with good technique, phrasing, tone, rhythm and dynamics. Read all the signs and terms in the score.</div><span class="tags"><span class="tag now" data-s="m1.short">Dec 14</span><span class="tag two" data-s="m2.short">Dec 21</span></span></div>
       <div><span class="num">2</span><div>Name the five general groups of musical instruments. Make an illustration that shows how tones are generated and how instruments produce sound.</div><span class="tag now" data-s="m1.short">Dec 14</span></div>
-      <div><span class="num">3</span><div>Do <b>two</b> of these four:
+      <div class="full"><span class="num">3</span><div>Do <b>two</b> of these four:
         <ul>
-          <li><b>a</b><span>Attend a live performance, or listen to three hours of recordings in two styles, and report on what you heard.</span><span class="tag own">On your own</span></li>
-          <li><b>b</b><span>Interview an adult in your family about music and trade three favorite songs each.</span><span class="tag own">On your own</span></li>
-          <li><b>c</b><span>Be in a school band, choir or other organized music group for six months, or perform solo in public six times.</span><span class="tag own">On your own</span></li>
-          <li><b>d</b><span>List five people who are important in the history of American music and explain why they are still influential.</span><span class="tag now" data-s="m1.short">Dec 14</span></li>
-        </ul></div><span></span></div>
+          <li class="p"><b>a</b><span>Attend a live performance, or listen to three hours of recordings in two styles, and report on what you heard.</span><span class="tag own">On your own</span></li>
+          <li class="p"><b>b</b><span>Interview an adult in your family about music and trade three favorite songs each.</span><span class="tag own">On your own</span></li>
+          <li class="p"><b>c</b><span>Be in a school band, choir or other organized music group for six months, or perform solo in public six times.</span><span class="tag own">On your own</span></li>
+          <li class="p"><b>d</b><span>List five people who are important in the history of American music and explain why they are still influential.</span><span class="tag now" data-s="m1.short">Dec 14</span></li>
+        </ul></div></div>
       <div><span class="num">4</span><div>Do <b>one</b> of these three:
         <ul>
-          <li><b>a</b><span>Teach three songs to a group and lead the singing with proper hand motions.</span><span></span></li>
-          <li><b>b</b><span>Compose and write the score for a piece of 12 measures or more, and play it on an instrument.</span><span></span></li>
-          <li><b>c</b><span>Make a traditional instrument and learn to play it. <span data-s="instrument">Ours is a homemade kazoo.</span></span><span></span></li>
+          <li><b>a</b><span>Teach three songs to a group and lead the singing with proper hand motions.</span></li>
+          <li><b>b</b><span>Compose and write the score for a piece of 12 measures or more, and play it on an instrument.</span></li>
+          <li><b>c</b><span>Make a traditional instrument and learn to play it.</span></li>
         </ul></div><span class="tag two" data-s="m2.short">Dec 21</span></div>
       <div><span class="num">5</span><div>Define intellectual property. Explain how to properly obtain and share recorded music.</div><span class="tag now" data-s="m1.short">Dec 14</span></div>
       <div><span class="num">6</span><div>Do <b>one</b> of these two:
         <ul>
-          <li><b>a</b><span>Research one music career: training, costs, job prospects, pay, duties and how people advance in it.</span><span></span></li>
-          <li><b>b</b><span>Explore music as a hobby: training, expenses, groups that support it, and your short-term and long-term goals.</span><span></span></li>
+          <li><b>a</b><span>Research one music career: training, costs, job prospects, pay, duties and how people advance in it.</span></li>
+          <li><b>b</b><span>Explore music as a hobby: training, expenses, groups that support it, and your short-term and long-term goals.</span></li>
         </ul></div><span class="tag own">On your own</span></div>
     </div>
     <p class="note">This is a short version. The official wording is on the <a href="https://www.scouting.org/merit-badges/Music/">Scouting America Music merit badge page</a> and in the free <a href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Music%20Bugling.pdf">Music and Bugling pamphlet</a>.</p>
@@ -194,7 +195,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 </section>
 
 <style>
-#kickoff h1{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:700;letter-spacing:-.02em}
+#kickoff h1{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:700}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
 .plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:p}
 .plan li{counter-increment:p;display:grid;grid-template-columns:2.2em 1fr;gap:10px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -207,8 +208,8 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 </style>
 <section id="kickoff">
   <div class="wrap">
-    <p class="stop">Meeting 1 of 2 · Kickoff, 5 to 10 minutes</p>
-    <h1>Good vibrations.</h1>
+    <p class="stop">Meeting 1 of 2</p>
+    <h1>Kickoff, 5 to 10 minutes</h1>
     <p class="lede">Tonight we meet five people who shaped American music, sort every instrument into five groups, see how a guitar string turns into sound, find out who owns a song, and learn to read the song we will perform on <span data-s="m2.mid">December 21</span>.</p>
     <div class="kgrid">
       <div>
@@ -222,17 +223,6 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
           <li><div>Read the score for <span data-s="song.title">Tom the Toad</span> <small>Requirement 1. We perform it on <span data-s="m2.mid">December 21</span>.</small></div></li>
         </ol>
       </div>
-      <div>
-        <h3>The six requirements</h3>
-        <table class="reqs" style="margin-top:14px">
-          <tr><td>1</td><td>Sing or play a simple song and read the signs and terms in its score. Tonight we read it. On <span data-s="m2.mid">December 21</span> we <span data-s="song.performance">play it on homemade kazoos and sing it with the whole troop</span>.</td><td><span class="tag now">Reading tonight</span></td></tr>
-          <tr><td>2</td><td>Name the five groups of instruments and illustrate how sound is made</td><td><span class="tag now">Tonight</span></td></tr>
-          <tr><td>3</td><td>Do two of four options. Tonight covers 3d, five people in American music. You still need one more.</td><td><span class="tag now">3d tonight</span></td></tr>
-          <tr><td>4</td><td>Teach three songs, compose 12 measures, or make an instrument. <span data-s="instrument">Ours is a homemade kazoo.</span></td><td><span class="tag" data-s="m2.short">Dec 21</span></td></tr>
-          <tr><td>5</td><td>Intellectual property and sharing recorded music the right way</td><td><span class="tag now">Tonight</span></td></tr>
-          <tr><td>6</td><td>Explore a music career or a music hobby. Pick 6a or 6b.</td><td><span class="tag own">On your own</span></td></tr>
-        </table>
-      </div>
     </div>
     <p class="note">How sign-off works: we learn as a group, and each Scout shows or explains each requirement to the counselor in their own words.</p>
     <a class="next" href="#people">Start with the five people</a>
@@ -242,20 +232,25 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 <style>
 .filters button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:.3em .9em;font-weight:700}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.people{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:opacity .2s}
 .person.dim{opacity:.28}
 .player{display:flex;flex-direction:column;gap:6px} .player .play{width:100%}
 .track{display:flex;align-items:center;gap:10px}
 .prog{flex:1;height:6px;border-radius:5px;background:var(--line);overflow:hidden} .prog i{display:block;height:100%;width:0;background:var(--signal)}
 .time{font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums;min-width:5.6em;text-align:right}
-.play[data-person].on::before{border:0;width:.75em;height:.75em;background:var(--signal-ink)}
+.play.on::before{border:0;width:.75em;height:.75em;background:var(--signal-ink)}
 .person .yrs{color:var(--muted);font-variant-numeric:tabular-nums}
 .person .roles{display:flex;flex-wrap:wrap;gap:6px}
 .person .roles span{font-size:.75em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:6px;padding:.15em .55em;background:var(--soft)}
 .person .listen{max-width:none;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:.9em;color:var(--muted)}
+/* each card: text on the left two thirds, audio and video on the right third */
+.person{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px 32px;align-items:start}
+.pmain{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:760px){.person{grid-template-columns:minmax(0,1fr)}}
+.person.showing{grid-template-columns:minmax(0,1fr)}
 .person h4{font-family:var(--display);color:var(--head,inherit);font-size:1.05em;margin:0}
-@media (min-width:720px){.person.wide{grid-column:span 2}}
+.person.wide,.person.row{grid-column:1/-1}
 .styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .styles>div,.rag{background:var(--soft);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .styles ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:.92em} .styles .player{margin-top:auto}
@@ -268,42 +263,35 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 </style>
 <section id="people">
   <div class="wrap">
-    <p class="stop">Requirement 3d</p>
+    <p class="stop">Meeting 1: Requirement 3d</p>
     <h2>Five people who changed American music</h2>
-    <div class="row filters" role="group" aria-label="Show who covers each part of the requirement">
-      <button type="button" data-f="all" aria-pressed="true">Everyone</button>
-      <button type="button" data-f="composer" aria-pressed="false">Composer</button>
-      <button type="button" data-f="performer" aria-pressed="false">Performer</button>
-      <button type="button" data-f="innovator" aria-pressed="false">Innovator</button>
-      <button type="button" data-f="old" aria-pressed="false">Born 100+ years ago</button>
-    </div>
     <div class="people"></div>
     <template id="extra-banjo">
         <div class="styles">
           <div>
             <h4>Clawhammer, the older way</h4>
             <ul><li>The hand strikes downward, hitting a string with the back of a fingernail</li><li>One note, a strum, then the thumb on the short string: bum-ditty, bum-ditty</li><li>Steady and bouncy. Old-time dance music, played with a stroke that came with the banjo from West Africa</li></ul>
-            <button type="button" class="play" data-person="claw">Clawhammer</button>
           </div>
           <div>
             <h4>Three-finger, Scruggs style</h4>
             <ul><li>Thumb, index and middle finger pick upward one string at a time, wearing picks</li><li>An unbroken stream of notes called a roll, with the tune tucked inside</li><li>Fast and driving. The sound of bluegrass</li></ul>
-            <button type="button" class="play" data-person="scruggs">Three-finger roll</button>
           </div>
         </div>
-        <span class="note">Both buttons play the same short made-up tune on a synthesized banjo, at the same speed.</span>
         <div class="rag">
           <h4>The ragtime connection</h4>
           <p>Ragtime came decades before bluegrass, and it got its ragged, off-beat rhythm partly from banjo players. By 1900 banjo players were fingerpicking rags themselves. Scruggs's roll uses the same trick as The Entertainer: an accent every third note while your foot taps in fours. Count it 1-2-3, 1-2-3, 1-2.</p>
-          <button type="button" class="play" data-person="rag">Ragtime piano, then the banjo roll</button>
-          <span class="note">Listen for the accented notes in each. <b id="ragStatus" aria-live="polite"></b></span>
         </div>
     </template>
-    <div class="row"><button type="button" class="btn ghost" id="stopPeople">Stop sound</button><span class="note">The play buttons use this page's synthesizer and are not the artists' recordings. The videos are the real thing.</span></div>
+    <template id="extra-banjo-players">
+<button type="button" class="play" data-person="claw">Clawhammer</button>
+<button type="button" class="play" data-person="scruggs">Three-finger roll</button>
+<span class="note">Both play the same short made-up tune on a synthesized banjo, at the same speed.</span>
+<button type="button" class="play" data-person="rag">Ragtime piano, then the banjo roll</button>
+<span class="note">Listen for the accented notes in each. <b id="ragStatus" aria-live="polite"></b></span>
+    </template>
     <div class="bench">
       <h3>Ask the group</h3>
       <p style="margin-top:8px">Who would you swap in, and which label would they cover? Some to argue about: John Philip Sousa, Duke Ellington, Woody Guthrie, Chuck Berry, John Williams.</p>
-      <p class="note" style="margin-top:8px">For sign-off, each Scout lists five people and explains why they still matter. Your list can be different from this one.</p>
     </div>
     <a class="next" href="#groups">Next: the five groups of instruments</a>
   </div>
@@ -311,8 +299,8 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 
 <style>
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
-.group{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.group.playing{border-top-color:var(--signal)}
+.group{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.group.playing{border-color:var(--signal)}
 .group .how{font-weight:700} .group .eg{color:var(--muted);font-size:.9em}
 .group .plays{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:8px}
 .play{display:flex;align-items:center;gap:10px;text-align:left;background:var(--soft);border:0;border-radius:10px;padding:.5em .8em;font-weight:700}
@@ -324,7 +312,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 </style>
 <section id="groups">
   <div class="wrap">
-    <p class="stop">Requirement 2</p>
+    <p class="stop">Meeting 1: Requirement 2</p>
     <h2>The five groups of instruments</h2>
     <p class="lede">Instruments are grouped by how they make air vibrate to produce sound.</p>
     <div class="groups">
@@ -384,15 +372,14 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 .ctl input[type=range]{width:100%;accent-color:var(--accent)}
 .seg{display:flex;flex-wrap:wrap;gap:6px} .seg button{flex:1 1 auto;border:2px solid var(--line);background:transparent;border-radius:8px;padding:.3em .6em;font-weight:700;font-size:.9em}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-.rules div{border-left:5px solid var(--accent);padding:4px 0 4px 14px} .rules b{display:block;font-family:var(--display);font-size:1.1em}
+.rules{display:flex;flex-direction:column;gap:10px} #ruleText{margin:0;max-width:none;background:var(--soft);border-radius:10px;padding:12px 16px}
 .vib{width:100%;border-collapse:collapse} .vib th,.vib td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top} .vib th{font-family:var(--display)}
 .tablewrap{overflow-x:auto}
 .draw{background:var(--soft);border-radius:14px;padding:22px} .draw ol{margin:10px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
 </style>
 <section id="sound">
   <div class="wrap">
-    <p class="stop">Requirement 2</p>
+    <p class="stop">Meeting 1: Requirement 2</p>
     <h2>How a guitar string makes sound</h2>
     <p class="lede">Pluck the string. It shakes back and forth, the guitar's body shakes with it, and the body pushes the air into a wave that travels to your ear.</p>
     <div class="lab">
@@ -415,10 +402,13 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
       </div>
     </div>
     <div class="rules">
-      <div><b>Shorter string, higher note</b>Pressing a fret shortens the part that vibrates. Half the length sounds one octave higher.</div>
-      <div><b>Tighter string, higher note</b>Turning the tuning peg changes the tightness.</div>
-      <div><b>Thicker string, lower note</b>A heavier string swings more slowly.</div>
-      <div><b>Bigger swing, louder sound</b>Pitch is how fast it vibrates. Loudness is how far.</div>
+      <div class="seg" id="ruleTabs" role="group" aria-label="Set the string to show a rule">
+        <button type="button" data-rule="short" aria-pressed="false">Shorter string, higher note</button>
+        <button type="button" data-rule="tight" aria-pressed="false">Tighter string, higher note</button>
+        <button type="button" data-rule="thick" aria-pressed="false">Thicker string, lower note</button>
+        <button type="button" data-rule="loud" aria-pressed="false">Bigger swing, louder sound</button>
+      </div>
+      <p id="ruleText" aria-live="polite">Pick a rule. It sets the string for you, plucks it, and explains what you hear.</p>
     </div>
     <div class="tablewrap">
       <table class="vib">
@@ -447,7 +437,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 <style>
 .kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .kinds article,.ways article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.kinds article{border-top:6px solid var(--accent)} .kinds .eg{color:var(--muted);font-size:.9em}
+.kinds article{border:2px solid var(--accent)} .kinds .eg{color:var(--muted);font-size:.9em}
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .ways ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
 .pd{border-left:6px solid var(--signal);padding:6px 0 6px 18px}
@@ -455,13 +445,13 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 .cases details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .cases summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
 .cases summary::-webkit-details-marker{display:none}
-.cases summary::after{content:"Vote, then reveal";flex:none;font-size:.8em;color:var(--accent);border:2px solid var(--line);border-radius:999px;padding:.1em .8em}
+.cases summary::after{content:"Reveal the truth";flex:none;font-size:.8em;color:var(--accent);border:2px solid var(--line);border-radius:999px;padding:.1em .8em}
 .cases details[open] summary::after{content:"Hide"}
 .cases details p{margin-top:10px} .verdict{font-family:var(--display);font-weight:700} .verdict.ok{color:var(--accent)} .verdict.no{color:var(--signal)}
 </style>
 <section id="ip">
   <div class="wrap">
-    <p class="stop">Requirement 5</p>
+    <p class="stop">Meeting 1: Requirement 5</p>
     <h2>Who owns a song?</h2>
     <p class="lede">Intellectual property, or IP, is something a person creates with their mind that the law lets them own: a song, a recording, a story, an invention, a brand name, an app.</p>
     <div class="kinds">
@@ -476,6 +466,9 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
     <div class="pd">
       <h3>Copyright runs out</h3>
       <p style="margin-top:6px">Old enough music belongs to everyone. That is called the public domain. In the United States in <span data-s="pd.year">2026</span>, music published in <span data-s="pd.cut">1930</span> or earlier is in the public domain. The melody of O Christmas Tree was published in 1824, which is why we can print it, sing it and record it without asking anyone.</p>
+    </div>
+    <div class="cases">
+      <details><summary>Earlier, the trumpet on this page played St. Louis Blues. Why not What a Wonderful World?</summary><p>St. Louis Blues was published in 1914, so it is in the public domain. Anyone can play it, print it or record it, including this page. What a Wonderful World was written in 1967 and its owners still hold the copyright, so the page can only link to a real recording. Same performer, two very different sets of rules.</p></details>
     </div>
     <div class="ways">
       <article><h3>Getting music the right way</h3><ul>
@@ -531,14 +524,14 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 </style>
 <section id="song">
   <div class="wrap">
-    <p class="stop">Requirement 1</p>
+    <p class="stop">Meeting 1: Requirement 1</p>
     <h2 data-s="song.title">Tom the Toad</h2>
     <p class="lede"><span data-s="song.about">Tom the Toad is sung to the tune of O Christmas Tree, a German folk melody first published as O Tannenbaum in 1824.</span> Tonight is about reading it. On <span data-s="m2.mid">December 21</span> we <span data-s="song.performance">play it on homemade kazoos and sing it with the whole troop</span>. Tap any sign in the score to see what it tells you.</p>
     <div class="row transport">
       <button type="button" class="btn" id="playSong">Play the melody</button>
       <button type="button" class="btn ghost" id="stopSong">Stop</button>
       <button type="button" class="btn ghost" id="startNote">Starting note</button>
-      <label for="bpm">Speed <input type="range" id="bpm" min="60" max="126" value="92"> <span id="bpmV" style="font-variant-numeric:tabular-nums">92</span> beats a minute</label>
+      <label for="bpm">Speed <input type="range" id="bpm" min="60" max="280" value="92"> <span id="bpmV" style="font-variant-numeric:tabular-nums">92</span> beats a minute</label>
       <label for="letters"><input type="checkbox" id="letters"> Show note letters</label>
     </div>
     <div class="scorebox"><svg id="score" viewBox="0 0 1000 570" role="img" aria-label="Sheet music for the melody of O Christmas Tree in F major, three-four time, sixteen measures with a pickup note"></svg></div>
@@ -547,17 +540,8 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
       <div class="signlist" id="signList" role="group" aria-label="Signs and terms in this score"></div>
       <div id="signInfo" aria-live="polite"><b>Signs and terms</b>Pick one from the list, or tap it in the score. Can each Scout find it and say what it means?</div>
     </div>
-    <h3>Five things to practice before <span data-s="m2.mid">December 21</span></h3>
-    <div class="five">
-      <div><b>Technique</b>Stand tall, feet apart, shoulders loose. Breathe low, into your belly.</div>
-      <div><b>Phrasing</b>Sing each line as one thought. Breathe at the rests, not in the middle of a word.</div>
-      <div><b>Tone</b>Open your mouth on the vowels. Sing it, do not shout it.</div>
-      <div><b>Rhythm</b>Count 1, 2, 3. The first note comes just before beat 1. Long, short, long on the dotted notes.</div>
-      <div><b>Dynamics</b>Start medium loud, grow into the loud middle lines, then come back down for the last line.</div>
-    </div>
-    <p data-s="song.tip">On the kazoo: hum the tune into it. Blowing makes no sound. If you can sing the melody, you can play it, so use the play button above to get it in your ear.</p>
     <p class="note">New to reading music? Watch <a href="https://youtu.be/ZN41d7Txcq0?si=G50I4GaI0d62XHew">How to Read Music</a> before the next meeting.</p>
-    <a class="next" href="#wrap">Next: sign-off</a>
+    <a class="next" href="#wrap">Next: wrap-up</a>
   </div>
 </section>
 
@@ -568,19 +552,151 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 </style>
 <section id="wrap">
   <div class="wrap">
-    <p class="stop">Before you leave</p>
-    <h2>What each Scout shows the counselor</h2>
+    <p class="stop">Meeting 1 wrap-up</p>
+    <h2>What we covered tonight</h2>
     <div class="checks">
-      <article><h3>Requirement 1</h3><ul><li>Can point to the signs and terms in the score and say what each one means</li><li>The performance comes on <span data-s="m2.mid">December 21</span>: we <span data-s="song.performance">play it on homemade kazoos and sing it with the whole troop</span></li></ul></article>
-      <article><h3>Requirement 2</h3><ul><li>Names the five groups: percussion, wind, stringed, keyboard, electronic</li><li>Hands in their own drawing of how an instrument makes sound</li></ul></article>
-      <article><h3>Requirement 3d</h3><ul><li>Lists five people from American music history</li><li>Explains in their own words why each one still matters</li><li>The list has a composer, a performer, an innovator and someone born 100+ years ago</li></ul></article>
-      <article><h3>Requirement 5</h3><ul><li>Defines intellectual property in their own words</li><li>Explains how to properly get recorded music and how to properly share it</li></ul></article>
+      <article><h3>Five people who changed American music</h3><p class="note">Requirement 3d</p><ul><li>Scott Joplin made ragtime serious music, and its off-beat rhythm led to jazz</li><li>Louis Armstrong made the improvised solo the main event</li><li>Les Paul gave us the solid-body electric guitar and layered recording</li><li>Aretha Franklin carried gospel singing into popular music</li><li>Earl Scruggs turned the banjo into a lead instrument</li></ul></article>
+      <article><h3>The five groups of instruments</h3><p class="note">Requirement 2</p><ul><li>Percussion, wind, stringed, keyboard and electronic</li><li>They are grouped by how they make air vibrate</li></ul></article>
+      <article><h3>How sound is made</h3><p class="note">Requirement 2</p><ul><li>Something vibrates, the instrument makes it bigger, and the air carries the wave to your ear</li><li>Shorter, tighter or thinner strings give a higher note</li><li>A bigger swing is louder, not higher</li><li>Everyone drew their own picture of one of the types of instruments</li></ul></article>
+      <article><h3>Who owns a song</h3><p class="note">Requirement 5</p><ul><li>Intellectual property is something you create with your mind that the law lets you own</li><li>Get music by buying it, streaming it, borrowing it, or taking it free when the owner offers it</li><li>Share a link, not a copy</li><li>Old enough music is in the public domain and belongs to everyone</li></ul></article>
+      <article><h3>Reading the score</h3><p class="note">Requirement 1, first half</p><ul><li>The staff, clef, key signature and time signature set up the song</li><li>Note shapes, dots and rests tell you how long</li><li>Dynamics tell you how loud</li></ul></article>
     </div>
     <div class="bench">
-      <h3>Still to do after tonight</h3>
+      <h3>Reminder: still to do after tonight</h3>
       <p style="margin-top:8px">On your own: one more option from requirement 3 (3a, 3b or 3c) and one option from requirement 6 (6a or 6b). Still to do together on <span data-s="m2.mid">December 21</span>: perform <span data-s="song.title">Tom the Toad</span> for the troop, which finishes requirement 1, and requirement 4. The official pamphlet is free: <a href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Music%20Bugling.pdf">Music and Bugling pamphlet</a>.</p>
     </div>
-    <a class="next" href="#kickoff">Back to the top</a>
+    <a class="next" href="#meeting2">Next: meeting 2, building kazoos</a>
+  </div>
+</section>
+
+<style>
+#meeting2 .builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+#meeting2 .builds article{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+#meeting2 .builds ol,#meeting2 .builds ul,#meeting2 .tips ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+#meeting2 .builds h4{font-family:var(--display);color:var(--head,inherit);margin:6px 0 0;font-size:1em}
+#meeting2 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+#meeting2 .tips article{background:var(--soft);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+</style>
+<section id="meeting2">
+  <div class="wrap">
+    <p class="stop">Meeting 2 · <span data-s="m2.mid">December 21</span> · Requirements 4c and 1</p>
+    <h2>Build a kazoo, then play it</h2>
+    <p class="lede">Each Scout builds a kazoo from PVC pipe, learns to play it, and then the group plays and sings <span data-s="song.title">Tom the Toad</span> for the whole troop.</p>
+
+    <div class="kgrid">
+      <div>
+        <h3>Plan for the night</h3>
+        <ol class="plan" style="margin-top:14px">
+          <li><div>Build your kazoo <small>Requirement 4c: make an instrument</small></div></li>
+          <li><div>Test the membranes <small>Try each material and pick the one that buzzes best</small></div></li>
+          <li><div>Learn to play it by practicing <span data-s="song.title">Tom the Toad</span> <small>Requirement 4c: learn to play it. Kazoos first, then voices, then both</small></div></li>
+          <li><div>Perform for the troop <small>Finishes requirement 1</small></div></li>
+          <li><div>Check in on your own work <small>Requirement 3a, 3b or 3c, and 6a or 6b</small></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3>How a kazoo works</h3>
+        <p style="margin-top:14px">A kazoo does not make the note. You do. You hum into the tube, your voice makes the air inside vibrate, and a thin membrane stretched over an opening buzzes along with it. That buzz is the kazoo sound.</p>
+        <p style="margin-top:10px">It is the same chain as the guitar string: something vibrates, the instrument changes the sound, and the air carries it to your ear.</p>
+        <p class="note" style="margin-top:10px">Ask the group: which of the five groups does a kazoo belong to? It has a tube like a wind instrument and a skin like a drum, and you can make a case for either.</p>
+      </div>
+    </div>
+
+    <h3>Two ways to build it</h3>
+    <div class="builds">
+      <article>
+        <h3>Tee kazoo</h3>
+        <p class="note">Sturdier, and shaped like a real kazoo. Costs a little more.</p>
+        <h4>Parts for one</h4>
+        <ul>
+          <li>One half-inch PVC tee fitting</li>
+          <li>Two pieces of half-inch PVC pipe, each about 2 inches long</li>
+          <li>One ring of half-inch pipe, about half an inch long</li>
+          <li>A 2-inch square of membrane</li>
+        </ul>
+        <h4>Steps</h4>
+        <ol>
+          <li>Push the two 2-inch pieces into the two ends of the tee that face each other. One is the mouthpiece and the other is where the sound comes out.</li>
+          <li>Lay the membrane flat over the third opening, the one on top.</li>
+          <li>Press the half-inch ring down into that opening so it traps the membrane and pulls it snug. A rubber band around the outside works if the ring is too tight.</li>
+          <li>Hum into one end. If it does not buzz, loosen the membrane a little. It should be flat, not drum-tight.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Straight-tube kazoo</h3>
+        <p class="note">Cheapest, and has the fewest parts. Needs a hole drilled ahead of time.</p>
+        <h4>Parts for one</h4>
+        <ul>
+          <li>One piece of three-quarter-inch PVC pipe, 5 to 6 inches long</li>
+          <li>A hole about three-eighths of an inch wide, drilled in the side about 1.5 inches from one end</li>
+          <li>A 3-inch square of membrane</li>
+          <li>One rubber band</li>
+        </ul>
+        <h4>Steps</h4>
+        <ol>
+          <li>Stretch the membrane over the end nearest the hole.</li>
+          <li>Hold it in place with the rubber band, wrapped twice.</li>
+          <li>Hum into the open end. Keep your fingers off the side hole, since that is where the air gets out.</li>
+          <li>If it sounds dull, pull the membrane a little flatter.</li>
+        </ol>
+      </article>
+    </div>
+    <p class="note">Nothing here is glued. The parts press together, so a kazoo can be taken apart, washed and given a new membrane.</p>
+
+    <h3>Which membrane?</h3>
+    <div class="tablewrap">
+      <table class="vib">
+        <tr><th>Material</th><th>Sound</th><th>How long it lasts</th><th>Cost</th></tr>
+        <tr><td>Wax paper</td><td>The classic bright buzz</td><td>Tears easily and goes soft when damp</td><td>Pennies</td></tr>
+        <tr><td>Parchment paper</td><td>A little duller than wax paper</td><td>Tougher, handles moisture better</td><td>Pennies</td></tr>
+        <tr><td>Thin plastic bag, such as a produce bag</td><td>Loud and raspy</td><td>The toughest of the three, and waterproof</td><td>Free</td></tr>
+      </table>
+    </div>
+    <p class="note">Bring all three and let the Scouts test them. It is a small experiment in what vibrates best, and each Scout can keep the one they like.</p>
+
+    <h3>Durable where it matters, cheap everywhere else</h3>
+    <div class="tips">
+      <article>
+        <h3>Spend on the pipe</h3>
+        <ul>
+          <li>PVC is the durable part. It does not break, it washes, and it will last for years.</li>
+          <li>Buy pipe and fittings marked as safe for drinking water, since they go in mouths.</li>
+          <li>A single 10-foot length of pipe makes enough pieces for a whole patrol with plenty left over.</li>
+          <li>Tees are the main cost of the tee kazoo, because you need one per Scout.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Save on everything else</h3>
+        <ul>
+          <li>Membranes are throwaway. Use free plastic bags and a roll of wax paper from the kitchen.</li>
+          <li>Rubber bands, a marker for names, and colored tape for decorating are all you need besides.</li>
+          <li>Cut twice as many membrane squares as you have Scouts. Some will tear.</li>
+          <li>Build two spare kazoos for anyone who joins late.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Do ahead of time</h3>
+        <ul>
+          <li>An adult cuts all the pipe and drills any holes before the meeting.</li>
+          <li>Sand every cut edge smooth, especially the mouthpiece end.</li>
+          <li>Wash and dry the pieces.</li>
+          <li>Build one of each design at home first, so you know which one you want the group to make.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3>Playing it</h3>
+    <p><b>Hum, do not blow.</b> Blowing makes no sound. Say "doo" or "too" into the mouthpiece and the kazoo will buzz. If you can sing the melody, you can play it, so use the play button on the score to get the tune in your ear.</p>
+
+    <h3>Five things to practice before you perform</h3>
+    <div class="five">
+      <div><b>Technique</b>Stand tall, feet apart, shoulders loose. Breathe low, into your belly.</div>
+      <div><b>Phrasing</b>Sing each line as one thought. Breathe at the rests, not in the middle of a word.</div>
+      <div><b>Tone</b>Open your mouth on the vowels. Sing it, do not shout it.</div>
+      <div><b>Rhythm</b>Count 1, 2, 3. The first note comes just before beat 1. Long, short, long on the dotted notes.</div>
+      <div><b>Dynamics</b>Start medium loud, grow into the loud middle lines, then come back down for the last line.</div>
+    </div>
+    <a class="next" href="#song">Back to the score</a>
   </div>
 </section>
 
@@ -598,26 +714,25 @@ if('IntersectionObserver' in window){
 
 /* ---------- settings: dates, song and people come from window.SETTINGS at the top of this file ---------- */
 var CFG=window.SETTINGS||{},YEAR=new Date().getFullYear(),V={};
-var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'],DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text!=null) e.textContent=text;return e}
 [1,2].forEach(function(i){
   var m=CFG['meeting'+i]||{},p=String(m.date||'').split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
   if(p.length!==3||isNaN(d.getTime())) return;
-  var mid=MONTHS[d.getMonth()]+' '+d.getDate(),long=DAYS[d.getDay()]+', '+mid;
+  var mid=MONTHS[d.getMonth()]+' '+d.getDate();
   V['m'+i+'.mid']=mid;V['m'+i+'.short']=MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate();
   var li=$('[data-meet="'+i+'"]');
-  if(li){li.textContent='';li.appendChild(el('b','',long+(m.time?' at '+m.time:'')));li.appendChild(document.createTextNode((m.where?', '+m.where:'')+'.'))}
+  if(li){li.textContent='';li.appendChild(el('b','','Session '+i+': '+mid+(m.time?' at '+m.time:'')));li.appendChild(document.createTextNode((m.where?', '+m.where:'')+'.'))}
 });
 var SONG=CFG.song||{};
-['title','about','performance','tip'].forEach(function(k){if(typeof SONG[k]==='string') V['song.'+k]=SONG[k]});
-if(typeof CFG.instrument==='string') V.instrument=CFG.instrument;
+['title','about','performance'].forEach(function(k){if(typeof SONG[k]==='string') V['song.'+k]=SONG[k]});
 V['pd.year']=String(YEAR);V['pd.cut']=String(YEAR-96);      /* U.S. works enter the public domain 96 years after the year they were published */
 $$('[data-s]').forEach(function(e){var v=V[e.dataset.s];if(v==null) return;e.textContent=v;if(v===''&&e.tagName==='P') e.hidden=true});
 
 /* built-in synthesized examples a person in SETTINGS can point to */
 var EXAMPLES={
   joplin:{label:'The Entertainer, opening',note:'His 1902 piano piece, played by this page.'},
-  armstrong:{label:'When the Saints Go Marching In',note:'A traditional tune he made a jazz standard. Synthesized trumpet, not his playing.'},
+  armstrong:{label:'St. Louis Blues, opening',note:'W. C. Handy\'s 1914 blues, which Armstrong recorded many times. Synthesized trumpet, not his playing.'},
   paul:{label:'Layered guitar, one track at a time',note:'His idea, shown with a made-up tune: record one part, then add more on top. <b id="lesStatus" aria-live="polite"></b>'},
   franklin:{label:'Amazing Grace, gospel style',note:'The hymn that names her 1972 gospel album, as a slow gospel swing: a lead that slides into its notes, a choir that answers, piano in triplets. This is the church sound she carried into pop. All synthesized, so nothing like her real voice.'}
 };
@@ -634,42 +749,37 @@ function ytEmbed(url){
 (CFG.people||[]).forEach(function(p){
   var roles=(p.roles||[]).filter(function(r){return ROLE[r]}),old=!!p.born&&YEAR-p.born>100;
   var tpl=p.extra?document.getElementById('extra-'+p.extra):null;
-  var card=el('article','person'+(tpl?' wide':''));card.dataset.r=roles.concat(old?['old']:[]).join(' ');
-  card.appendChild(el('h3','',p.name));
-  card.appendChild(el('div','yrs',[p.years,p.place].filter(Boolean).join(' · ')));
-  var rr=el('div','roles');roles.forEach(function(r){rr.appendChild(el('span','',ROLE[r]))});if(old) rr.appendChild(el('span','','Born 100+ years ago'));card.appendChild(rr);
-  if(p.blurb) card.appendChild(el('p','',p.blurb));
-  if(tpl&&tpl.content) card.appendChild(tpl.content.cloneNode(true));
-  if(p.listenFor) card.appendChild(el('p','listen','Listen for: '+p.listenFor));
+  var card=el('article','person'+(tpl?' wide':'')+(p.fullRow?' row':''));card.dataset.r=roles.concat(old?['old']:[]).join(' ');
+  var main=el('div','pmain');card.appendChild(main);
+  main.appendChild(el('h3','',p.name));
+  main.appendChild(el('div','yrs',[p.years,p.place].filter(Boolean).join(' · ')));
+  var rr=el('div','roles');roles.forEach(function(r){rr.appendChild(el('span','',ROLE[r]))});if(old) rr.appendChild(el('span','','Born 100+ years ago'));main.appendChild(rr);
+  if(p.blurb) main.appendChild(el('p','',p.blurb));
+  if(tpl&&tpl.content) main.appendChild(tpl.content.cloneNode(true));
+  if(p.listenFor) main.appendChild(el('p','listen','Listen for: '+p.listenFor));
   var hear=el('div','hear'),ex=EXAMPLES[p.example];
   if(ex){var pb=el('button','play',ex.label);pb.type='button';pb.dataset.person=p.example;hear.appendChild(pb);var nt=el('span','note');nt.innerHTML=ex.note;hear.appendChild(nt)}
+  var tpl2=p.extra?document.getElementById('extra-'+p.extra+'-players'):null;if(tpl2&&tpl2.content) hear.appendChild(tpl2.content.cloneNode(true));
   if(typeof p.video==='string'&&/^https:\/\//.test(p.video)){
     var emb=ytEmbed(p.video),v=el('div','video'),fr=el('div','frame');fr.hidden=true;
     if(emb){
-      var vb=el('button','btn ghost','Play the video here');vb.type='button';
+      var vb=el('button','btn ghost',(p.videoTitle?'Play the video: '+p.videoTitle:'Play the video here'));vb.type='button';
       vb.addEventListener('click',function(){
         if(fr.hidden){
           stopSound();var f=document.createElement('iframe');f.src=emb+'&autoplay=1';f.title='Video: '+p.name;
           f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
           fr.appendChild(f);fr.hidden=false;card.classList.add('showing');vb.textContent='Close the video';
-        }else{fr.textContent='';fr.hidden=true;card.classList.remove('showing');vb.textContent='Play the video here'}
+        }else{fr.textContent='';fr.hidden=true;card.classList.remove('showing');vb.textContent=(p.videoTitle?'Play the video: '+p.videoTitle:'Play the video here')}
       });
       v.appendChild(vb);
     }
-    var a=el('a','',emb?'Open it on YouTube':'Watch the real thing');a.href=p.video;a.target='_blank';a.rel='noopener';v.appendChild(a);
+    var a=el('a','',emb?(p.videoTitle?'Open '+p.videoTitle+' on YouTube':'Open it on YouTube'):'Watch the real thing');a.href=p.video;a.target='_blank';a.rel='noopener';v.appendChild(a);
     if(emb) v.appendChild(fr);
     hear.appendChild(v);
   }
   if(hear.firstChild) card.appendChild(hear);
   $('.people').appendChild(card);
 });
-
-/* ---------- people filter ---------- */
-$$('.filters button').forEach(function(b){b.addEventListener('click',function(){
-  var f=b.dataset.f;
-  $$('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-  $$('.person').forEach(function(p){p.classList.toggle('dim',f!=='all'&&p.dataset.r.split(' ').indexOf(f)<0)});
-})});
 
 /* ---------- audio engine ---------- */
 var AC=null,master=null,OUT=null,noiseBuf=null,timers=[];
@@ -783,7 +893,7 @@ function playDemo(id,silentUI){
   }
   return total;
 }
-$$('.play[data-demo]').forEach(function(b){b.addEventListener('click',function(){playDemo(b.dataset.demo)})});
+$$('.play[data-demo]').forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('on')){stopSound();return}playDemo(b.dataset.demo)})});
 $('#stopAll').addEventListener('click',stopSound);
 
 /* ---------- five people: synthesized examples ---------- */
@@ -800,12 +910,13 @@ function dJoplin(t){                      /* The Entertainer (1902), first eight
   line(vPiano,left,u,t+2*u,0.22);
   return end-t+1.5;
 }
-function dSaints(t){                      /* When the Saints Go Marching In (traditional), first line */
-  var b=60/184,ph=[[60,1],[64,1],[65,1],[67,4],[null,1],[60,1],[64,1],[65,1],[67,4],[null,1],[60,1],[64,1],[65,1],[67,2],[64,2],[60,2],[64,2],[62,4]];
-  var end=line(vBrass,ph,b,t,0.42,5);
-  var bass=[];for(var i=0;i<6;i++){bass.push([41,2],[48,2])}bass.push([48,2],[43,2]);
-  line(vPluck,bass,b,t+3*b,0.7);
-  return end-t+0.8;
+function dStLouis(t){                     /* St. Louis Blues (W. C. Handy, 1914): the three lines of the opening chorus, each squeezed into two bars. Unit = one triplet eighth, 12 to a bar */
+  var u=0.2;
+  var A=[[null,2],[70,1],[71,3],[74,2],[71,1],[67,3], [67,2],[64,1],[67,2],[67,1],[70,1],[71,2],[67,3]];
+  var C=[[null,2],[74,1],[74,2],[74,1],[74,2],[76,1],[74,3], [71,2],[69,1],[67,9]];
+  var end=line(vBrass,A.concat(A,C),u,t,0.42);
+  line(vPluck,[[43,6],[50,6],[43,6],[50,6],[48,6],[43,6],[48,6],[43,6],[50,6],[45,6],[43,6],[43,6]],u,t,0.7);
+  return end-t+0.6;
 }
 function dLes(t){                         /* an original tune, stacked one track at a time */
   var e=0.25,pass=16*e,st=$('#lesStatus');
@@ -876,7 +987,7 @@ function dAretha(t){                      /* Amazing Grace (New Britain, 1800s),
   [[11,[59,62,67],0.9],[20,[62,66,69],1.8],[22,[60,66,69],2.2]].forEach(function(a){a[1].forEach(function(m){vVoice(mtof(m),t+a[0]*b,a[2]*b,0.4,0)})});
   return 25*b+0.8;
 }
-var PEOPLE={joplin:dJoplin,armstrong:dSaints,paul:dLes,scruggs:dScruggs,claw:dClaw,rag:dRag,franklin:dAretha};
+var PEOPLE={joplin:dJoplin,armstrong:dStLouis,paul:dLes,scruggs:dScruggs,claw:dClaw,rag:dRag,franklin:dAretha};
 /* each example gets a small player: play or stop, a progress bar and the time */
 function fmt(x){x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
 $$('.play[data-person]').forEach(function(b){
@@ -895,7 +1006,6 @@ $$('.play[data-person]').forEach(function(b){
   });
 });
 
-$('#stopPeople').addEventListener('click',stopSound);
 
 var mysteryId=null,out=$('#mysteryOut');
 $('#mysteryPlay').addEventListener('click',function(){
@@ -910,7 +1020,7 @@ $$('.guess button').forEach(function(b){b.addEventListener('click',function(){
 })});
 
 /* ---------- vibrating string ---------- */
-var S={L:1,T:1,W:1,mode:'pluck',t0:null,raf:0};
+var S={L:1,T:1,W:1,amp:1,mode:'pluck',t0:null,raf:0};
 var cv=$('#stringCanvas'),ctx=cv.getContext('2d'),NAMES=['C','C sharp','D','E flat','E','F','F sharp','G','A flat','A','B flat','B'];
 function sFreq(){return 110/S.L*Math.sqrt(S.T/S.W)}
 function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
@@ -924,7 +1034,7 @@ function drawString(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
   var ink=tok('--ink'),muted=tok('--muted'),line=tok('--line'),accent=tok('--accent'),signal=tok('--signal');
   var f=sFreq(),el=S.t0==null?null:(now-S.t0)/1000,env=el==null?0:Math.exp(-el/3.2),airEnv=Math.sqrt(env),th=el==null?0:2*Math.PI*0.9*(f/110)*el;
-  var x0=36,x1=w-36,yS=h*0.3,xf=x1-(x1-x0)*S.L,A=Math.min(46,h*0.14),mult=S.mode==='pluck'?1:+S.mode;
+  var x0=36,x1=w-36,yS=h*0.3,xf=x1-(x1-x0)*S.L,A=Math.min(46,h*0.14)*S.amp,mult=S.mode==='pluck'?1:+S.mode;
   ctx.font='14px '+getComputedStyle(document.body).fontFamily;ctx.textBaseline='middle';
   /* nut, bridge, body hint */
   ctx.fillStyle=muted;ctx.fillRect(x0-8,yS-26,8,52);ctx.fillRect(x1,yS-26,8,52);
@@ -961,15 +1071,28 @@ function readout(){
 function pluck(){
   var f=sFreq();
   if(audio()){newBus();var t=AC.currentTime+0.03;
-    if(S.mode==='pluck') vPluck(f,t,1.8,0.85); else {var o=osc('sine',f*S.mode,t,t+3),g=gain(0);g.gain.setValueAtTime(0.5,t);g.gain.setTargetAtTime(0,t,0.7);o.connect(g);g.connect(OUT)}}
+    if(S.mode==='pluck') vPluck(f,t,1.8,S.amp>1?1.5:0.7); else {var o=osc('sine',f*S.mode,t,t+3),g=gain(0);g.gain.setValueAtTime(0.5,t);g.gain.setTargetAtTime(0,t,0.7);o.connect(g);g.connect(OUT)}}
   S.t0=performance.now();if(!S.raf) S.raf=requestAnimationFrame(drawString);
 }
 function still(){ if(S.t0==null) drawString(0) }
 [['len','L'],['ten','T'],['wt','W']].forEach(function(p){var e=$('#'+p[0]);
-  e.addEventListener('input',function(){S[p[1]]=e.value/100;readout();still()});e.addEventListener('change',pluck)});
+  e.addEventListener('input',function(){S[p[1]]=e.value/100;S.amp=1;clearRule();readout();still()});e.addEventListener('change',pluck)});
 $('#pluck').addEventListener('click',pluck);cv.addEventListener('click',pluck);
 $$('#modes button').forEach(function(b){b.addEventListener('click',function(){S.mode=b.dataset.m;$$('#modes button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pluck()})});
-$('#resetString').addEventListener('click',function(){S.L=S.T=S.W=1;S.mode='pluck';$('#len').value=$('#ten').value=$('#wt').value=100;$$('#modes button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.m==='pluck'?'true':'false')});readout();still()});
+$('#resetString').addEventListener('click',function(){S.L=S.T=S.W=1;S.amp=1;clearRule();$('#ruleText').textContent=RULE_HINT;S.mode='pluck';$('#len').value=$('#ten').value=$('#wt').value=100;$$('#modes button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.m==='pluck'?'true':'false')});readout();still()});
+/* rule tabs: each one sets the sliders, plucks, and shows its explanation */
+var RULE_HINT=$('#ruleText').textContent,RULES={
+  short:{L:0.5,T:1,W:1,amp:1,text:'Pressing a fret shortens the part that vibrates. The string is now half as long, so it swings twice as fast and sounds one octave higher.'},
+  tight:{L:1,T:2,W:1,amp:1,text:'Turning the tuning peg pulls the string tighter. A tighter string snaps back faster, so the note goes up.'},
+  thick:{L:1,T:1,W:2,amp:1,text:'A thicker string is heavier, so it swings more slowly and the note goes down. That is why the low strings on a guitar are the fat ones.'},
+  loud:{L:1,T:1,W:1,amp:1.6,text:'Same string, plucked harder. It swings farther but no faster, so the note stays the same and only the loudness changes. Pitch is how fast it vibrates. Loudness is how far.'}};
+function clearRule(){$$('#ruleTabs button').forEach(function(x){x.setAttribute('aria-pressed','false')})}
+$$('#ruleTabs button').forEach(function(b){b.addEventListener('click',function(){
+  var r=RULES[b.dataset.rule];S.L=r.L;S.T=r.T;S.W=r.W;S.amp=r.amp;S.mode='pluck';
+  $('#len').value=r.L*100;$('#ten').value=r.T*100;$('#wt').value=r.W*100;
+  $$('#modes button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.m==='pluck'?'true':'false')});
+  clearRule();b.setAttribute('aria-pressed','true');$('#ruleText').textContent=r.text;readout();pluck();
+})});
 window.addEventListener('resize',still);
 readout();drawString(0);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(still)}
 
