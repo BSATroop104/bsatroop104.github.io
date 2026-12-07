@@ -14,7 +14,7 @@ window.SETTINGS = {
 
   song: {
     title: "Tom the Toad",
-    about: "Tom the Toad is sung to the tune of O Christmas Tree, a German folk melody first published as O Tannenbaum in 1824.",
+    about: "Tom the Toad is sung to the tune of O Christmas Tree, an old German folk melody that was in print by 1799 and became the song O Tannenbaum in 1824.",
     performance: "play it on homemade kazoos and sing it with the whole troop",   /* finishes the sentence "On <meeting 2> we ..." */
   },
 
@@ -215,7 +215,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
       <div>
         <h3>Tonight's plan</h3>
         <ol class="plan" style="margin-top:14px">
-          <li><div>Kickoff <small>What the badge asks for and how sign-off works</small></div></li>
+          <li><div>Kickoff <small>Tonight's plan and how sign-off works</small></div></li>
           <li><div>Five people in American music <small>Requirement 3d</small></div></li>
           <li><div>The five groups of instruments <small>Requirement 2</small></div></li>
           <li><div>How a string makes sound, then draw it <small>Requirement 2</small></div></li>
@@ -397,7 +397,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
         <div>
           <div style="font-weight:700;margin-bottom:6px">Shape of the vibration</div>
           <div class="seg" id="modes" role="group" aria-label="Shape of the vibration">
-            <button type="button" data-m="pluck" aria-pressed="true">Normal pluck</button><button type="button" data-m="1" aria-pressed="false">1 loop</button><button type="button" data-m="2" aria-pressed="false">2 loops</button><button type="button" data-m="3" aria-pressed="false">3 loops</button>
+            <button type="button" data-m="pluck" aria-pressed="true">Total shape</button><button type="button" data-m="1" aria-pressed="false">1 loop</button><button type="button" data-m="2" aria-pressed="false">2 loops</button><button type="button" data-m="3" aria-pressed="false">3 loops</button>
           </div>
         </div>
         <button type="button" class="btn ghost" id="resetString">Reset the string</button>
@@ -412,6 +412,8 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
       </div>
       <p id="ruleText" aria-live="polite">Pick a rule. It sets the string for you, plucks it, and explains what you hear.</p>
     </div>
+    <h3>Every instrument does the same thing</h3>
+    <p>The guitar is one example. In all five groups something vibrates first, and something pushes the air.</p>
     <div class="tablewrap">
       <table class="vib">
         <tr><th>Group</th><th>What vibrates first</th><th>What pushes the air</th></tr>
@@ -467,7 +469,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
     </div>
     <div class="pd">
       <h3>Copyright runs out</h3>
-      <p style="margin-top:6px">Old enough music belongs to everyone. That is called the public domain. In the United States in <span data-s="pd.year">2026</span>, music published in <span data-s="pd.cut">1930</span> or earlier is in the public domain. The melody of O Christmas Tree was published in 1824, which is why we can print it, sing it and record it without asking anyone.</p>
+      <p style="margin-top:6px">Old enough music belongs to everyone. That is called the public domain. In the United States in <span data-s="pd.year">2026</span>, music published in <span data-s="pd.cut">1930</span> or earlier is in the public domain. Recordings are on a slower clock: only those from <span data-s="pd.rec">1925</span> or earlier are free so far. The melody of O Christmas Tree is a German folk tune that was already in print by 1799, which is why we can print it, sing it and record it without asking anyone.</p>
     </div>
     <div class="cases">
       <details><summary>Earlier, the trumpet on this page played St. Louis Blues. Why not What a Wonderful World?</summary><p>St. Louis Blues was published in 1914, so it is in the public domain. Anyone can play it, print it or record it, including this page. What a Wonderful World was written in 1967 and its owners still hold the copyright, so the page can only link to a real recording. Same performer, two very different sets of rules.</p></details>
@@ -499,10 +501,6 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
       <details><summary>You record yourself playing O Christmas Tree on guitar and post it.</summary><p><span class="verdict ok">OK.</span> The melody is in the public domain, and the performance is yours. You own that recording.</p></details>
     </div>
     <p class="note">These are general rules of thumb for the United States, not legal advice. For more, watch <a href="https://youtu.be/UqZJPuyK9VY">What Are Intellectual Property Rights?</a></p>
-    <div class="bench">
-      <h3>Your turn</h3>
-      <p style="margin-top:8px">Each Scout defines intellectual property in their own words, then names one right way to get recorded music and one right way to share it.</p>
-    </div>
     <a class="next" href="#song">Next: read the song</a>
   </div>
 </section>
@@ -514,12 +512,12 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 #score [data-sign]{cursor:pointer} #score .hl,#score .hl .staffline{color:var(--signal);stroke:var(--signal)}
 #score .n.now{color:var(--accent)} #score .n.now .head{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
 #score .nn{display:none;font-family:var(--body);font-size:13px;fill:var(--muted)} #score.letters .nn{display:block}
-.signs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.signs{display:flex;flex-direction:column;gap:12px}
 @media (max-width:760px){.signs{grid-template-columns:minmax(0,1fr)}}
 .signlist{display:flex;flex-wrap:wrap;gap:8px}
 .signlist button{border:2px solid var(--line);background:var(--card);border-radius:8px;padding:.3em .7em;font-weight:700;font-size:.9em}
 .signlist button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
-#signInfo{background:var(--soft);border-radius:14px;padding:20px;min-height:7.5em} #signInfo b{font-family:var(--display);font-size:1.3em;display:block;margin-bottom:6px}
+#signInfo{background:var(--soft);border-radius:14px;padding:16px 20px;min-height:5em} #signInfo b{font-family:var(--display);font-size:1.3em;display:block;margin-bottom:6px}
 .transport label{display:flex;align-items:center;gap:8px;font-weight:700} .transport input[type=range]{accent-color:var(--accent)}
 .five{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .five div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px} .five b{display:block;font-family:var(--display);font-size:1.1em;margin-bottom:4px}
@@ -528,7 +526,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
   <div class="wrap">
     <p class="stop">Meeting 1: Requirement 1</p>
     <h2 data-s="song.title">Tom the Toad</h2>
-    <p class="lede"><span data-s="song.about">Tom the Toad is sung to the tune of O Christmas Tree, a German folk melody first published as O Tannenbaum in 1824.</span> Tonight is about reading it. On <span data-s="m2.mid">December 21</span> we <span data-s="song.performance">play it on homemade kazoos and sing it with the whole troop</span>. Tap any sign in the score to see what it tells you.</p>
+    <p class="lede"><span data-s="song.about">Tom the Toad is sung to the tune of O Christmas Tree, an old German folk melody that was in print by 1799 and became the song O Tannenbaum in 1824.</span> Tonight is about reading it. On <span data-s="m2.mid">December 21</span> we <span data-s="song.performance">play it on homemade kazoos and sing it with the whole troop</span>. Tap any sign in the score to see what it tells you.</p>
     <div class="row transport">
       <button type="button" class="btn" id="playSong">Play the melody</button>
       <button type="button" class="btn ghost" id="stopSong">Stop</button>
@@ -537,12 +535,11 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
       <label for="letters"><input type="checkbox" id="letters"> Show note letters</label>
     </div>
     <div class="scorebox"><svg id="score" viewBox="0 0 1000 570" role="img" aria-label="Sheet music for the melody of O Christmas Tree in F major, three-four time, sixteen measures with a pickup note"></svg></div>
-    <p class="note">This is a practice score. The dynamics, tempo mark and fermata were added for teaching. Lyrics are on your handout, and if your printed sheet is in another key or differs anywhere, follow the sheet. Where the words have an extra syllable, split a note in two.</p>
     <div class="signs">
       <div class="signlist" id="signList" role="group" aria-label="Signs and terms in this score"></div>
       <div id="signInfo" aria-live="polite"><b>Signs and terms</b>Pick one from the list, or tap it in the score. Can each Scout find it and say what it means?</div>
     </div>
-    <p class="note">New to reading music? Watch <a href="https://youtu.be/ZN41d7Txcq0?si=G50I4GaI0d62XHew">How to Read Music</a> before the next meeting.</p>
+    <p class="note">New to reading music? Watch <a href="https://youtu.be/ZN41d7Txcq0?si=G50I4GaI0d62XHew">How to Read Music</a> to learn more.</p>
     <a class="next" href="#wrap">Next: wrap-up</a>
   </div>
 </section>
@@ -557,7 +554,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
     <p class="stop">Meeting 1 wrap-up</p>
     <h2>What we covered tonight</h2>
     <div class="checks">
-      <article><h3>Five people who changed American music</h3><p class="note">Requirement 3d</p><ul><li>Scott Joplin made ragtime serious music, and its off-beat rhythm led to jazz</li><li>Louis Armstrong made the improvised solo the main event</li><li>Les Paul gave us the solid-body electric guitar and layered recording</li><li>Aretha Franklin carried gospel singing into popular music</li><li>Earl Scruggs turned the banjo into a lead instrument</li></ul></article>
+      <article><h3>Five people who changed American music</h3><p class="note">Requirement 3d</p><ul><li>Scott Joplin insisted ragtime was serious music, and its off-beat rhythm led to jazz</li><li>Louis Armstrong made the improvised solo the main event</li><li>Les Paul gave us the solid-body electric guitar and layered recording</li><li>Aretha Franklin carried gospel singing into popular music</li><li>Earl Scruggs turned the banjo into a lead instrument</li></ul></article>
       <article><h3>The five groups of instruments</h3><p class="note">Requirement 2</p><ul><li>Percussion, wind, stringed, keyboard and electronic</li><li>They are grouped by how they make air vibrate</li></ul></article>
       <article><h3>How sound is made</h3><p class="note">Requirement 2</p><ul><li>Something vibrates, the instrument makes it bigger, and the air carries the wave to your ear</li><li>Shorter, tighter or thinner strings give a higher note</li><li>A bigger swing is louder, not higher</li><li>Everyone drew their own picture of one of the types of instruments</li></ul></article>
       <article><h3>Who owns a song</h3><p class="note">Requirement 5</p><ul><li>Intellectual property is something you create with your mind that the law lets you own</li><li>Get music by buying it, streaming it, borrowing it, or taking it free when the owner offers it</li><li>Share a link, not a copy</li><li>Old enough music is in the public domain and belongs to everyone</li></ul></article>
@@ -643,7 +640,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
         </ol>
       </article>
     </div>
-    <p class="note">Nothing here is glued. The parts press together, so a kazoo can be taken apart, washed and given a new membrane.</p>
+    <p class="note">Nothing here is glued. The parts press together, so a kazoo can be taken apart, washed and given a new membrane. Neither design has been test-built for this page, so build one of each before the meeting and adjust the sizes if you need to.</p>
 
     <h3>Which membrane?</h3>
     <div class="tablewrap">
@@ -728,7 +725,7 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=
 });
 var SONG=CFG.song||{};
 ['title','about','performance'].forEach(function(k){if(typeof SONG[k]==='string') V['song.'+k]=SONG[k]});
-V['pd.year']=String(YEAR);V['pd.cut']=String(YEAR-96);      /* U.S. works enter the public domain 96 years after the year they were published */
+V['pd.year']=String(YEAR);V['pd.cut']=String(YEAR-96);V['pd.rec']=String(YEAR-101);      /* U.S. works enter the public domain 96 years after the year they were published; recordings 101 years after (true for recordings released 1923 to 1946, so revisit this line in 2048) */
 $$('[data-s]').forEach(function(e){var v=V[e.dataset.s];if(v==null) return;e.textContent=v;if(v===''&&e.tagName==='P') e.hidden=true});
 
 /* built-in synthesized examples a person in SETTINGS can point to */
@@ -1096,7 +1093,7 @@ var RULE_HINT=$('#ruleText').textContent,RULES={
   short:{L:0.5,T:1,W:1,amp:1,text:'Pressing a fret shortens the part that vibrates. The string is now half as long, so it swings twice as fast and sounds one octave higher.'},
   tight:{L:1,T:2,W:1,amp:1,text:'Turning the tuning peg pulls the string tighter. A tighter string snaps back faster, so the note goes up.'},
   thick:{L:1,T:1,W:2,amp:1,text:'A thicker string is heavier, so it swings more slowly and the note goes down. That is why the low strings on a guitar are the fat ones.'},
-  loud:{L:1,T:1,W:1,amp:1.6,text:'Same string, plucked harder. It swings farther but no faster, so the note stays the same and only the loudness changes. Pitch is how fast it vibrates. Loudness is how far.'}};
+  loud:{L:1,T:1,W:1,amp:1.6,text:'The sliders are back to normal, so this is the plain open string at 110 Hz, plucked harder than the Pluck button does. It swings farther but no faster, so the note does not change and only the loudness does. Pitch is how fast it vibrates. Loudness is how far.'}};
 function clearRule(){$$('#ruleTabs button').forEach(function(x){x.setAttribute('aria-pressed','false')})}
 $$('#ruleTabs button').forEach(function(b){b.addEventListener('click',function(){
   var r=RULES[b.dataset.rule];S.L=r.L;S.T=r.T;S.W=r.W;S.amp=r.amp;S.mode='pluck';
