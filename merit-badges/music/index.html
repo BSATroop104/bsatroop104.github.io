@@ -62,7 +62,7 @@ window.SETTINGS = {
 *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 clamp(17px,1.25vw,21px)/1.5 var(--body)}
 h1,h2,h3{font-family:var(--display);color:var(--head,inherit);line-height:1.08;margin:0;text-wrap:balance} h2{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:700} h3{font-size:1.3em;font-weight:700}
-p{margin:0;max-width:65ch} a{color:var(--accent)} section{padding:clamp(40px,7vw,88px) clamp(16px,4vw,56px);border-top:1px solid var(--line)}
+p{margin:0} a{color:var(--accent)} section{padding:clamp(40px,7vw,88px) clamp(16px,4vw,56px);border-top:1px solid var(--line)}
 .wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 .stop{font-family:var(--display);font-weight:500;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:.85em}
 .lede{font-size:1.2em;color:var(--muted)}
@@ -280,13 +280,17 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 .group{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .group.playing{border-color:var(--signal)}
 /* tabs: one person or one instrument group on screen at a time */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+/* a tab row and its panel are wrapped together, so the row always sits 8px above the panel wherever the set is used */
+.tabset{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.tabs+.tabbed{margin-top:0}
+.tabtitle{display:none}   /* the tab already shows the title, so the panel does not repeat it */
 .tabs button{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.45em 1.1em;font-weight:700;font-size:1em;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 /* every panel sits in the same grid cell, so the box is always as tall as the tallest one and nothing below it moves */
 .tabbed>*{grid-area:1/1}
 .tabbed>.off{visibility:hidden}
-.groups.tabbed{grid-template-columns:minmax(0,1fr)}
+.groups.tabbed,.ways.tabbed{grid-template-columns:minmax(0,1fr)}
 .groups.tabbed .group{padding:26px;gap:12px}
 .groups.tabbed .group h3{font-size:1.6em}
 .groups.tabbed .group .how{font-size:1.2em}
@@ -403,7 +407,7 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
 .kinds article{border:2px solid var(--accent)} .kinds .eg{color:var(--muted);font-size:.9em}
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .ways ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
-.pd{border-left:6px solid var(--signal);padding:6px 0 6px 18px}
+.pd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px} .pd .cases{margin-top:18px} .pd .cases details{background:var(--soft);border-color:transparent}
 .cases{display:flex;flex-direction:column;gap:10px}
 .cases details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .cases summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
@@ -428,7 +432,7 @@ dialog.truth form{display:flex;justify-content:flex-end;margin:0}
     <div class="kinds">
       <article><h3>Copyright</h3><p>Protects creative work the moment it is written down or recorded.</p><p class="eg">A song, a recording, sheet music, the code in a music app</p></article>
       <article><h3>Patent</h3><p>Protects an invention for a limited time.</p><p class="eg">A new guitar pickup, a new kind of synthesizer</p></article>
-      <article><h3>Trademark</h3><p>Protects the names and logos that tell you who made something.</p><p class="eg">A band's name, the logo on a guitar's headstock</p></article>
+      <article><h3>Trademark</h3><p>Protects the names and logos that tell you who made something.</p><p class="eg">A band's name, the logo and shape on a guitar's headstock</p></article>
     </div>
     <div class="ways">
       <article><h3>Every recording has two owners</h3><p>The song itself, meaning the melody and the words, belongs to whoever wrote it. The recording, meaning that one performance captured in a studio, belongs to the performer or their record label. Using a recording takes permission from both.</p></article>
@@ -436,7 +440,7 @@ dialog.truth form{display:flex;justify-content:flex-end;margin:0}
     </div>
     <div class="story">
       <h3>Two owners in real life: Taylor's Version</h3>
-      <div class="ways">
+      <div class="ways" id="swiftTabs">
         <article><h4>How she got there</h4><p>Taylor Swift signed with a record label as a teenager. As in most record deals, the label owned the recordings of her first six albums. She wrote the songs, so she kept the songwriter's rights. In 2019 the label was sold, and in 2020 her recordings were sold again to an investment firm. She said she was never given a fair chance to buy them herself.</p></article>
         <article><h4>What she did</h4><p>She recorded the albums again and released them as "Taylor's Version": Fearless and Red in 2021, then Speak Now and 1989 in 2023. Same songs, brand new recordings, and this time she owned them.</p></article>
         <article><h4>Why it worked</h4><p>A recording has two owners, and she was still one of them. As the songwriter she could record her own songs again, and anyone wanting an old recording for a movie or an ad needed her permission too. Fans chose the new versions. In 2025 she bought the original recordings back, and thanked her fans for making that possible.</p></article>
@@ -445,25 +449,28 @@ dialog.truth form{display:flex;justify-content:flex-end;margin:0}
     <div class="pd">
       <h3>Copyright runs out</h3>
       <p style="margin-top:6px">Old enough music belongs to everyone. That is called the public domain. In the United States in <span data-s="pd.year">2026</span>, music published in <span data-s="pd.cut">1930</span> or earlier is in the public domain. Recordings are on a slower clock: only those from <span data-s="pd.rec">1925</span> or earlier are free so far. The melody of O Christmas Tree is a German folk tune that was already in print by 1799, which is why we can print it, sing it and record it without asking anyone.</p>
+      <div class="cases">
+        <details><summary>Louis Armstrong recorded both St. Louis Blues and What a Wonderful World. Could this page play both?</summary><p>St. Louis Blues was published in 1914, so it is in the public domain. Anyone can play it, print it or record it, and this page could too. What a Wonderful World was written in 1967 and its owners still hold the copyright, so a page like this can only link to a real recording. Same performer, two very different sets of rules.</p></details>
+      </div>
     </div>
-    <div class="cases">
-      <details><summary>Louis Armstrong recorded both St. Louis Blues and What a Wonderful World. Could this page play both?</summary><p>St. Louis Blues was published in 1914, so it is in the public domain. Anyone can play it, print it or record it, and this page could too. What a Wonderful World was written in 1967 and its owners still hold the copyright, so a page like this can only link to a real recording. Same performer, two very different sets of rules.</p></details>
-    </div>
-    <div class="ways">
-      <article><h3>Getting music the right way</h3><ul>
-        <li>Buy it: a download, a CD, a record</li>
-        <li>Stream it on a licensed service, paid or with ads</li>
-        <li>Borrow it from the public library</li>
-        <li>Take it free when the artist offers it, on their own site or official channel</li>
-        <li>Use public domain music, or music the creator has released for free use</li>
-      </ul></article>
-      <article><h3>Sharing music the right way</h3><ul>
-        <li>Send a link, not a copy of the file</li>
-        <li>Share a playlist on a streaming service</li>
-        <li>Lend the actual CD or record</li>
-        <li>Get permission before putting someone's song in a video or a public post</li>
-        <li>Give credit, and remember that credit is not the same as permission</li>
-      </ul></article>
+    <div class="story">
+      <h3>Getting and sharing music</h3>
+      <div class="ways" id="rightTabs">
+        <article><h3>Getting music the right way</h3><ul>
+          <li>Buy it: a download, a CD, a record</li>
+          <li>Stream it on a licensed service, paid or with ads</li>
+          <li>Borrow it from the public library</li>
+          <li>Take it free when the artist offers it, on their own site or official channel</li>
+          <li>Use public domain music, or music the creator has released for free use</li>
+        </ul></article>
+        <article><h3>Sharing music the right way</h3><ul>
+          <li>Send a link, not a copy of the file</li>
+          <li>Share a playlist on a streaming service</li>
+          <li>Lend the actual CD or record</li>
+          <li>Get permission before putting someone's song in a video or a public post</li>
+          <li>Give credit, and remember that credit is not the same as permission</li>
+        </ul></article>
+      </div>
     </div>
     <h3>OK or not OK?</h3>
     <div class="cases">
@@ -530,14 +537,14 @@ dialog.truth form{display:flex;justify-content:flex-end;margin:0}
     <h2>What we covered tonight</h2>
     <div class="checks">
       <article><h3>Five people who changed American music</h3><p class="note">Requirement 3d</p><ul><li>Scott Joplin insisted ragtime was serious music, and its off-beat rhythm led to jazz</li><li>Louis Armstrong made the improvised solo the main event</li><li>Les Paul gave us the solid-body electric guitar and layered recording</li><li>Aretha Franklin carried gospel singing into popular music</li><li>Earl Scruggs turned the banjo into a lead instrument</li></ul></article>
-      <article><h3>The five groups of instruments</h3><p class="note">Requirement 2</p><ul><li>Percussion, wind, stringed, keyboard and electronic</li><li>They are grouped by how they make air vibrate</li></ul></article>
-      <article><h3>How sound is made</h3><p class="note">Requirement 2</p><ul><li>Something vibrates, the instrument makes it bigger, and the air carries the wave to your ear</li><li>Shorter, tighter or thinner strings give a higher note</li><li>A bigger swing is louder, not higher</li><li>Everyone drew their own picture of one of the types of instruments</li></ul></article>
-      <article><h3>Who owns a song</h3><p class="note">Requirement 5</p><ul><li>Intellectual property is something you create with your mind that the law lets you own</li><li>Get music by buying it, streaming it, borrowing it, or taking it free when the owner offers it</li><li>Share a link, not a copy</li><li>Old enough music is in the public domain and belongs to everyone</li></ul></article>
+      <article><h3>The five groups of instruments</h3><p class="note">Requirement 2</p><ul><li>Sound is vibrating air</li><li>Percussion, wind and brass, stringed, keyboard and electronic</li><li>They are grouped by how they make the air vibrate</li></ul></article>
+      <article><h3>How sound is made</h3><p class="note">Requirement 2</p><ul><li>Something vibrates, the instrument makes it bigger, and the air carries the wave to your ear</li><li>Shorter, tighter or thinner strings give a higher note</li><li>A string vibrates in several ways at once, called harmonics, and that mix gives each instrument its own sound</li></ul></article>
+      <article><h3>Who owns a song</h3><p class="note">Requirement 5</p><ul><li>Intellectual property is something you create with your mind that the law lets you own</li><li>Get music by buying it, streaming it, borrowing it, or taking it free when the owner offers it</li><li>Share a link, not a copy</li><li>A recording has two owners, the songwriter and whoever owns the recording, which is how Taylor Swift could record her own songs again</li><li>Old enough music is in the public domain and belongs to everyone</li></ul></article>
       <article><h3>Reading the score</h3><p class="note">Requirement 1, first half</p><ul><li>The staff, clef, key signature and time signature set up the song</li><li>Note shapes, dots and rests tell you how long</li><li>Dynamics tell you how loud</li></ul></article>
     </div>
     <div class="bench">
       <h3>Reminder: still to do after tonight</h3>
-      <p style="margin-top:8px">On your own: one more option from requirement 3 (3a, 3b or 3c) and one option from requirement 6 (6a or 6b). Still to do together on <span data-s="m2.mid">December 21</span>: perform <span data-s="song.title">Tom the Toad</span> for the troop, which finishes requirement 1, and requirement 4. The official pamphlet is free: <a href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Music%20Bugling.pdf">Music and Bugling pamphlet</a>.</p>
+      <p style="margin-top:8px">On your own: one more option from requirement 3 (3a, 3b or 3c) and one option from requirement 6 (6a or 6b).<span id="liveWrap"> The "<span data-s="m2.live">Hot Cocoa, Marshmallows and Music Campfire</span>" after the <span data-s="m2.mid">December 21</span> meeting counts for 3a.</span> Still to do together on <span data-s="m2.mid">December 21</span>: perform <span data-s="song.title">Tom the Toad</span> for the troop, which finishes requirement 1, and requirement 4. The official pamphlet is free: <a href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Music%20Bugling.pdf">Music and Bugling pamphlet</a>.</p>
     </div>
     <a class="next" href="#meeting2">Next: meeting 2, building kazoos</a>
   </div>
@@ -702,7 +709,7 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=
   V['m'+i+'.mid']=mid;V['m'+i+'.short']=MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate();
   var li=$('[data-meet="'+i+'"]');
   if(li){li.textContent='';li.appendChild(el('b','','Session '+i+': '+mid+(m.time?' at '+m.time:'')));li.appendChild(document.createTextNode((m.where?', '+m.where:'')+'.'))}
-  if(i===2){if(m.liveEvent) V['m2.live']=m.liveEvent; ['#liveTip','#liveBullet','#noLiveBullet'].forEach(function(q){var e=$(q); if(e&&(q==='#noLiveBullet')===!!m.liveEvent) e.remove()})}
+  if(i===2){if(m.liveEvent) V['m2.live']=m.liveEvent; ['#liveTip','#liveBullet','#liveWrap','#noLiveBullet'].forEach(function(q){var e=$(q); if(e&&(q==='#noLiveBullet')===!!m.liveEvent) e.remove()})}
 });
 var SONG=CFG.song||{};
 ['title','about','performance'].forEach(function(k){if(typeof SONG[k]==='string') V['song.'+k]=SONG[k]});
@@ -927,7 +934,7 @@ function tabify(box,itemSel,label){
     if(focus) btns[i].focus();
   }
   items.forEach(function(it,i){
-    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=$('h3',it).textContent;
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');var h=$('h3,h4',it);b.textContent=h.textContent;h.classList.add('tabtitle');b.id='tab-'+Math.random().toString(36).slice(2,8);it.setAttribute('aria-labelledby',b.id);
     b.addEventListener('click',function(){show(i)});
     b.addEventListener('keydown',function(e){
       if(e.key==='ArrowRight'){e.preventDefault();show((i+1)%items.length,true)}
@@ -935,10 +942,13 @@ function tabify(box,itemSel,label){
     });
     it.setAttribute('role','tabpanel');btns.push(b);bar.appendChild(b);
   });
-  box.classList.add('tabbed');box.parentNode.insertBefore(bar,box);show(0);
+  var set=document.createElement('div');set.className='tabset';box.parentNode.insertBefore(set,box);set.appendChild(bar);set.appendChild(box);
+  box.classList.add('tabbed');show(0);
 }
 tabify($('.people'),'.person','People');
 tabify($('.groups'),'.group','Instrument groups');
+tabify($('#swiftTabs'),'article',"Taylor's Version");
+tabify($('#rightTabs'),'article','Getting and sharing music');
 
 /* ---------- five people: synthesized examples ---------- */
 /* line(): play [[midi | [midis] | null, length], ...] with one voice; returns the end time */
