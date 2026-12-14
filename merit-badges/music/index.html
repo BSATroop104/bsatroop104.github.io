@@ -127,8 +127,8 @@ nav li.pre{counter-increment:none} nav a::before{content:counter(s) " ";font-wei
     <h2>Music merit badge</h2>
     <ul class="gist">
       <li data-meet="1"><b>Session 1: December 14 at 6:00 pm</b>, before the regular troop meeting.</li>
-      <li data-meet="2"><b>Session 2: December 21</b>, during the regular board games meeting. A "Hot Cocoa, Marshmallows and Music Campfire" follows the meeting, and it counts as the live performance for requirement 3a.</li>
-      <li>We cover everything together except <b>two requirements you do on your own</b>. You have likely already done one of them if you've played in a school band or other organized ensemble.</li>
+      <li data-meet="2"><b>Session 2: December 21</b>, during the regular board games meeting.</li>
+      <li>We cover everything together except <b>two requirements you do on your own</b>. <span id="liveBullet">There are two easy ways to finish one of them. Attending the "<span data-s="m2.live">Hot Cocoa, Marshmallows and Music Campfire</span>" after the <span data-s="m2.mid">December 21</span> meeting satisfies 3a. Playing in a school band or other organized ensemble for six months satisfies 3c, so you may already have that one done.</span><span id="noLiveBullet">You have likely already done one of them if you've played in a school band or other organized ensemble.</span></li>
       <li><b>Be at both meetings</b>, or work with me to cover the pieces you miss.</li>
     </ul>
 
@@ -701,8 +701,8 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=
   var mid=MONTHS[d.getMonth()]+' '+d.getDate();
   V['m'+i+'.mid']=mid;V['m'+i+'.short']=MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate();
   var li=$('[data-meet="'+i+'"]');
-  if(li){li.textContent='';li.appendChild(el('b','','Session '+i+': '+mid+(m.time?' at '+m.time:'')));li.appendChild(document.createTextNode((m.where?', '+m.where:'')+'.'+(m.liveEvent?' A "'+m.liveEvent+'" follows the meeting, and it counts as the live performance for requirement 3a.':'')))}
-  if(i===2){if(m.liveEvent) V['m2.live']=m.liveEvent; else {var tip=$('#liveTip'); if(tip) tip.remove()}}
+  if(li){li.textContent='';li.appendChild(el('b','','Session '+i+': '+mid+(m.time?' at '+m.time:'')));li.appendChild(document.createTextNode((m.where?', '+m.where:'')+'.'))}
+  if(i===2){if(m.liveEvent) V['m2.live']=m.liveEvent; ['#liveTip','#liveBullet','#noLiveBullet'].forEach(function(q){var e=$(q); if(e&&(q==='#noLiveBullet')===!!m.liveEvent) e.remove()})}
 });
 var SONG=CFG.song||{};
 ['title','about','performance'].forEach(function(k){if(typeof SONG[k]==='string') V['song.'+k]=SONG[k]});
